@@ -1,0 +1,7 @@
+setup.py
+MusicComposer.egg-info/PKG-INFO
+MusicComposer.egg-info/SOURCES.txt
+MusicComposer.egg-info/dependency_links.txt
+MusicComposer.egg-info/requires.txt
+MusicComposer.egg-info/top_level.txt
+app/__init__.py

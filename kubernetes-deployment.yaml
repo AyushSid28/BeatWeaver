@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+
+kind:Deployment
+
+metadata:
+    name: lloms-app
+spec:
+  replicas:1
+  selector:
+      matchLabels:
+        app:lloms-app
+  template:
+    metadata:
+         labels:
+            app:llomps-app
+    spec:
+       containers:
+       - name:llomps-app
+         image:us-central-docker.pkg.dev/gen-lang-client-0729539659/llmops-repo/llmops-app:latest
+         ports:
+         - containerPort: 8501
+         env:
+         - name: GROQ_API_KEY
+           valueForm:
+              secretKeyRef:
+                 name: llmops-secrets
+                 key: GROQ_API_KEY
+
+
+
+---
+
+apiVersion: v1
+kind: Service
+metadata: 
+    name: llomps-service
+spec:
+    selector:
+        app:llomps-app
+    ports:
+      - protocol: TCP
+        port: 80
+        targetPort:8501
+
+    type: LoadBalancer
+          
