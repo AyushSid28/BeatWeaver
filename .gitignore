@@ -1,0 +1,4 @@
+.env
+venv/
+MusicComposer.egg-info/
+__pycache__/
